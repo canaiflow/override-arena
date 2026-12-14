@@ -1,10 +1,10 @@
-# Black Box Arena
+# Override Arena
 
 Measure the human decision your security stack cannot see.
 
 Every security stack proves something. A credential proves identity. A sensor proves presence. A model proves calculation. None of them proves judgment.
 
-Black Box Arena is an open simulation harness that measures how authorised people break security controls under pressure, before an attacker finds out. Twenty synthetic personas across five pressure groups, curiosity, authority, fear, greed and status, fatigue and boredom, run against switchable controls. The output is a heatmap showing which pressure breaks which decision and which control is missing.
+Override Arena is an open simulation harness that measures how authorised people break security controls under pressure, before an attacker finds out. Twenty synthetic personas across five pressure groups, curiosity, authority, fear, greed and status, fatigue and boredom, run against switchable controls. The output is a heatmap showing which pressure breaks which decision and which control is missing.
 
 ## Why this exists
 
