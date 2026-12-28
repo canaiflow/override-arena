@@ -1,0 +1,5 @@
+# Security-sensitive automation and its policy documentation.
+# Add an independent reviewer before enforcing mandatory CODEOWNERS approval.
+/.github/workflows/ @canaiflow
+/.github/dependabot.yml @canaiflow
+/SECURITY-ENGINEERING.md @canaiflow
