@@ -59,6 +59,24 @@ This repository is currently observed to have no classic branch protection on `m
 - Review workflow changes as security-sensitive code.
 - Do not use self-hosted runners for untrusted pull requests.
 
+### Lock the complete workflow dependency graph
+
+The workflows in this branch pin their direct Action references to full commit SHAs. This does **not** lock transitive dependencies (Actions used internally by those Actions). GitHub Enterprise Cloud supports a generated workflow dependency lockfile for that purpose.
+
+After GitHub Actions runners are available:
+
+```bash
+gh extension install github/gh-actions-lock
+gh actions-lock
+gh actions-lock --verify
+```
+
+Review the complete diff. The extension generates `.github/workflows/actions.lock` and may rewrite workflow references to the exact version tags that were resolved. **Never edit `actions.lock` manually.** Commit the generated lockfile and workflow changes together.
+
+Pilot the Enterprise **Require lockfile** policy in **Evaluate** mode for the onboarded workflows. Check Policy insights and verify every targeted workflow before switching the policy to **Active**. Do not activate it while any targeted workflow remains un-onboarded: GitHub blocks those workflow runs. Dependabot can keep onboarded lockfile entries current.
+
+Reusable workflows called from other repositories need their own lockfiles in their source repositories; this repository's lockfile cannot lock their transitive dependencies.
+
 ### Enable repository security features
 
 In **Settings → Code security and analysis**, review and enable the supported options:
